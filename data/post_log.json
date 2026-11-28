@@ -54,5 +54,21 @@
     "project": "En quête de sens — 6 séances sur YouTube",
     "status": "POSTED",
     "url": "https://www.facebook.com/107278471920150_1182008567896288"
+  },
+  {
+    "ts": "2026-11-28T17:50:35.213266+00:00",
+    "platform": "Instagram",
+    "id": "IG-007",
+    "project": "Latency Wars — Simultaneous Tactics Reel",
+    "status": "POSTED",
+    "url": "https://www.instagram.com/p/18142072714645444/"
+  },
+  {
+    "ts": "2026-11-28T17:50:35.986048+00:00",
+    "platform": "LinkedIn",
+    "id": "LI-008",
+    "project": "Digital Third Spaces (Meaningful XR 2025 with Oskar Milik)",
+    "status": "POSTED",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7532501210164162563/"
   }
 ]
