@@ -398,7 +398,7 @@
       "project": "From the Singularity, With Love — Video Extract",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Facebook Author Page (Main Timeline)",
       "target_url": "https://www.facebook.com/schmalzriedmartin",
@@ -407,8 +407,8 @@
       "link": "https://www.youtube.com/watch?v=WeMIpQy3Irs",
       "media": "media/cover_front_en2.jpg",
       "notes": "Short and direct.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-11-29T18:12:42.304625+00:00",
+      "live_url": "https://www.facebook.com/107278471920150_1184163707680774",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\Images\\cover front en2.png"
     },
     {
