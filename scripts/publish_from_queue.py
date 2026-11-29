@@ -115,6 +115,24 @@ def resolve_public_media_url(rel_path: str, config: dict) -> str:
 
 # ---------------- LinkedIn (Auto-Versioned REST API) ---------------- #
 
+_LI_ESCAPE_RE = re.compile(r'([\\|{}@\[\]()<>*_~])')
+
+
+def escape_linkedin_little_text(text: str) -> str:
+    """Escape LinkedIn /rest/posts Little Text reserved chars so ()/[]/etc. never truncate posts,
+    while preserving clickable URLs and #hashtags."""
+    parts = re.split(r'(https?://\S+)', text or '')
+    out = []
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            out.append(re.sub(r'([()\[\]{}])', r'\\\1', part))
+        else:
+            escaped = _LI_ESCAPE_RE.sub(r'\\\1', part)
+            escaped = re.sub(r'#(?![A-Za-z0-9_\u00C0-\u024F])', r'\#', escaped)
+            out.append(escaped)
+    return ''.join(out)
+
+
 def _linkedin_version_candidates(preferred_ver: str = None) -> list:
     cands = []
     if preferred_ver:
@@ -166,7 +184,7 @@ def publish_linkedin(post: dict, config: dict) -> str:
 
     payload = {
         'author': person_urn,
-        'commentary': post['text'],
+        'commentary': escape_linkedin_little_text(post['text']),
         'visibility': 'PUBLIC',
         'distribution': {
             'feedDistribution': 'MAIN_FEED',
