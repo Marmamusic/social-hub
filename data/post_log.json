@@ -78,5 +78,21 @@
     "project": "From the Singularity, With Love — Video Extract",
     "status": "POSTED",
     "url": "https://www.facebook.com/107278471920150_1184163707680774"
+  },
+  {
+    "ts": "2026-11-30T23:07:19.452885+00:00",
+    "platform": "LinkedIn",
+    "id": "LI-010",
+    "project": "Cours UCL \"Qu'est-ce que l'argent ?\" & \"En quête de sens\"",
+    "status": "POSTED",
+    "url": "https://www.linkedin.com/feed/update/urn:li:share:7533305692665843713/"
+  },
+  {
+    "ts": "2026-11-30T23:07:33.992764+00:00",
+    "platform": "Instagram",
+    "id": "IG-014",
+    "project": "La Terre accouche",
+    "status": "POSTED",
+    "url": "https://www.instagram.com/p/18127623859715054/"
   }
 ]

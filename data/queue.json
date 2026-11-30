@@ -204,7 +204,7 @@
       "project": "Cours UCL \"Qu'est-ce que l'argent ?\" & \"En quête de sens\"",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Timeline",
       "target_url": "https://www.linkedin.com/in/martinschmalzried/",
@@ -213,8 +213,8 @@
       "link": "https://www.youtube.com/watch?v=M2euKDLWjkk&list=PLsVTdqT6fDzo8LByF1Omzpj_3S8pM9CRn",
       "media": "",
       "notes": "Matches Martin's exact francophone voice.",
-      "posted_at": "",
-      "live_url": ""
+      "posted_at": "2026-11-30T23:07:19.452885+00:00",
+      "live_url": "https://www.linkedin.com/feed/update/urn:li:share:7533305692665843713/"
     },
     {
       "id": "LI-011",
@@ -904,7 +904,7 @@
       "project": "La Terre accouche",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Feed (@martinschmalzrieds)",
       "target_url": "https://www.instagram.com/martinschmalzrieds/",
@@ -913,8 +913,8 @@
       "link": "https://www.amazon.fr/Terre-accouche-Histoire-humanité-gestation/dp/2808316801/",
       "media": "media/la_terre_accouche_cover.jpg",
       "notes": "Short, vivid, unmistakable Martin metaphor.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-11-30T23:07:33.992764+00:00",
+      "live_url": "https://www.instagram.com/p/18127623859715054/",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\Images\\la terre accouche_cover_final_RTP5-1.png"
     },
     {
