@@ -354,7 +354,7 @@
       "project": "The Living System Suite — Act I: The Interface",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Facebook Author Page (Main Timeline)",
       "target_url": "https://www.facebook.com/schmalzriedmartin",
@@ -363,8 +363,8 @@
       "link": "https://www.youtube.com/@Transindividuation",
       "media": "media/act1_the_interface_art.jpg",
       "notes": "Upload MP4 natively to Facebook Page.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-12-02T07:01:58.664697+00:00",
+      "live_url": "https://www.facebook.com/107278471920150_1186890224074789",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\metaphysics\\living_system_suite\\act_01_the_interface\\Act_01_The_Interface_Music_Video.mp4"
     },
     {
