@@ -119,7 +119,7 @@
       "project": "AI as Planetary Homeostasis & When Homeostasis Becomes a Cage",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Timeline",
       "target_url": "https://www.linkedin.com/in/martinschmalzried/",
@@ -128,8 +128,8 @@
       "link": "https://arxiv.org/abs/2407.12795",
       "media": "",
       "notes": "Cut down to pure conceptual core.",
-      "posted_at": "",
-      "live_url": ""
+      "posted_at": "2026-12-03T12:07:52.320524+00:00",
+      "live_url": "https://www.linkedin.com/feed/update/urn:li:share:7534226898839691264/"
     },
     {
       "id": "LI-007",
@@ -662,7 +662,7 @@
       "project": "Ellyn and the World in Color",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Feed (@beinglittlesouls)",
       "target_url": "https://www.instagram.com/beinglittlesouls/",
@@ -671,8 +671,8 @@
       "link": "https://www.amazon.fr/Ellyn-monde-couleurs-Martin-Schmalzried/dp/B0C1DRVNN1/",
       "media": "media/ellyn_cover.jpg",
       "notes": "Short, warm, non-salesy.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-12-03T12:08:05.567045+00:00",
+      "live_url": "https://www.instagram.com/p/18123288662066742/",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\Images\\Ellyn couverture-page001 ES.png"
     },
     {
