@@ -76,7 +76,7 @@
       "project": "Alignment Without Shared Fate + Journal of Metaverse Paper",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Timeline",
       "target_url": "https://www.linkedin.com/in/martinschmalzried/",
@@ -85,8 +85,8 @@
       "link": "https://doi.org/10.57019/jmv.1668494",
       "media": "",
       "notes": "Tight, clear, zero fluff.",
-      "posted_at": "",
-      "live_url": ""
+      "posted_at": "2026-12-05T18:29:20.398952+00:00",
+      "live_url": "https://www.linkedin.com/feed/update/urn:li:share:7535047673519861760/"
     },
     {
       "id": "LI-005",
@@ -772,7 +772,7 @@
       "project": "The Living System Suite — Act I: The Interface",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Reels (@martinschmalzrieds)",
       "target_url": "https://www.instagram.com/martinschmalzrieds/",
@@ -781,8 +781,8 @@
       "link": "https://www.youtube.com/@Transindividuation",
       "media": "media/act1_the_interface_art.jpg",
       "notes": "Zero promo fluff — lets the music video speak for itself.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-12-05T18:29:19.058114+00:00",
+      "live_url": "https://www.instagram.com/p/18142803694710367/",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\metaphysics\\living_system_suite\\act_01_the_interface\\Act_01_The_Interface_Music_Video.mp4"
     },
     {
