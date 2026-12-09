@@ -82,11 +82,21 @@ function updateSyncUI() {
 
 // ---------------- GitHub REST API Helpers ---------------- //
 
+let _syncInFlight = null;
+let _syncQueued = false;
+
 async function ghFetch(path, options = {}) {
   const { owner, repo, token } = state.gh;
   if (!owner || !repo || !token) throw new Error('Connect your GitHub repo & Personal Access Token in Settings first.');
-  const url = `https://api.github.com/repos/${owner}/${repo}/${path}`;
+  const method = (options.method || 'GET').toUpperCase();
+  let finalPath = path;
+  if (method === 'GET') {
+    const sep = path.includes('?') ? '&' : '?';
+    finalPath = `${path}${sep}_t=${Date.now()}`;
+  }
+  const url = `https://api.github.com/repos/${owner}/${repo}/${finalPath}`;
   const resp = await fetch(url, {
+    cache: 'no-store',
     ...options,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -133,11 +143,24 @@ async function ghPutFile(repoPath, contentBase64, commitMsg) {
   });
 }
 
-async function loadData() {
+async function loadData(force = false) {
+  // Wait for any in-flight auto-save before refreshing so we never overwrite a just-clicked approval!
+  if (_syncInFlight) {
+    try { await _syncInFlight; } catch (_) {}
+  }
+  if (!force && state.dirty) {
+    const hasGh = Boolean(state.gh.owner && state.gh.repo && state.gh.token);
+    if (hasGh) {
+      await syncToGitHub({ silent: true });
+    } else if (!confirm('You have unsaved local changes (GitHub token not connected). Refreshing will discard them — continue?')) {
+      return;
+    }
+  }
+
   const hasGh = Boolean(state.gh.owner && state.gh.repo && state.gh.token);
   try {
     if (hasGh) {
-      // Load directly from GitHub API to bypass GitHub Pages CDN caching
+      // Load directly from GitHub API with cache-busting to bypass both browser & GitHub Pages CDN caching
       const [qRes, cRes, lRes] = await Promise.all([
         ghFetch(`contents/data/queue.json?ref=${encodeURIComponent(state.gh.branch)}`),
         ghFetch(`contents/data/config.json?ref=${encodeURIComponent(state.gh.branch)}`),
@@ -172,27 +195,62 @@ async function loadData() {
   }
 }
 
-async function syncToGitHub() {
+async function syncToGitHub({ includeConfig = true, includeLog = false, silent = false } = {}) {
   if (!state.gh.token || !state.gh.owner || !state.gh.repo) {
-    openSettingsModal();
-    toast('Add your GitHub token in Settings to save directly to GitHub (or use Export JSON).', 4500);
-    return;
+    if (!silent) {
+      openSettingsModal();
+      toast('Add your GitHub token in Settings to save directly to GitHub (or use Export JSON).', 4500);
+    }
+    return false;
   }
+  if (_syncInFlight) {
+    _syncQueued = true;
+    return _syncInFlight;
+  }
+
   const btn = document.getElementById('btn-sync');
   btn.disabled = true;
-  btn.textContent = '⏳ Syncing...';
-  try {
-    const qJson = JSON.stringify({ version: 1, posts: state.posts }, null, 2);
-    const cJson = JSON.stringify(state.config, null, 2);
-    await ghPutFile('data/queue.json', utf8ToBase64(qJson), 'chore: update social queue via Social Hub Studio [skip ci]');
-    await ghPutFile('data/config.json', utf8ToBase64(cJson), 'chore: update schedule config via Social Hub Studio [skip ci]');
-    state.dirty = false;
-    toast('✓ Saved & synced to GitHub!');
-  } catch (e) {
-    alert('Sync failed:\n' + e.message);
-  } finally {
-    btn.disabled = false;
-    updateSyncUI();
+  btn.textContent = '⏳ Saving to GitHub...';
+
+  _syncInFlight = (async () => {
+    try {
+      const qJson = JSON.stringify({ version: 1, posts: state.posts }, null, 2);
+      await ghPutFile('data/queue.json', utf8ToBase64(qJson), 'chore: update social queue via Social Hub Studio [skip ci]');
+      if (includeConfig) {
+        const cJson = JSON.stringify(state.config, null, 2);
+        await ghPutFile('data/config.json', utf8ToBase64(cJson), 'chore: update schedule config via Social Hub Studio [skip ci]');
+      }
+      if (includeLog) {
+        const lJson = JSON.stringify(state.postLog, null, 2);
+        await ghPutFile('data/post_log.json', utf8ToBase64(lJson), 'chore: update post log via Social Hub Studio [skip ci]');
+      }
+      state.dirty = false;
+      if (!silent) toast('✓ Saved & synced to GitHub!');
+      return true;
+    } catch (e) {
+      alert('GitHub Save Failed:\n' + e.message + '\n\nCheck that your Fine-Grained GitHub Token in ⚙ Settings has not expired and has Contents: Read & Write.');
+      return false;
+    } finally {
+      _syncInFlight = null;
+      btn.disabled = false;
+      updateSyncUI();
+      if (_syncQueued) {
+        _syncQueued = false;
+        syncToGitHub({ includeConfig: false, includeLog, silent: true });
+      }
+    }
+  })();
+
+  return _syncInFlight;
+}
+
+function autoSyncQueue(successMsg, opts = {}) {
+  const hasGh = Boolean(state.gh.owner && state.gh.repo && state.gh.token);
+  if (hasGh) {
+    toast(`${successMsg} (saving to GitHub...)`, 2600);
+    syncToGitHub({ includeConfig: Boolean(opts.includeConfig), includeLog: Boolean(opts.includeLog), silent: false });
+  } else {
+    toast(`${successMsg} — connect GitHub token in ⚙ Settings to save permanently!`, 4500);
   }
 }
 
@@ -563,7 +621,7 @@ function approvePost(id, val) {
   p.approved = val;
   markDirty();
   render();
-  toast(val ? `✓ ${id} approved & queued!` : `↩ ${id} moved back to Needs Validation`);
+  autoSyncQueue(val ? `✓ ${id} approved & queued` : `↩ ${id} moved back to Needs Validation`);
 }
 
 function approveAllVisible() {
@@ -574,7 +632,7 @@ function approveAllVisible() {
   visible.forEach((p) => (p.approved = true));
   markDirty();
   render();
-  toast(`✓ Approved ${visible.length} post(s)! Click "Save & Sync to GitHub" to save.`);
+  autoSyncQueue(`✓ Approved ${visible.length} post(s)`);
 }
 
 function archivePost(id) {
@@ -584,6 +642,7 @@ function archivePost(id) {
   p.status = 'ARCHIVED';
   markDirty();
   render();
+  autoSyncQueue(`🗑 Archived ${id}`);
 }
 
 function markPostedManual(id) {
@@ -601,7 +660,7 @@ function markPostedManual(id) {
   });
   markDirty();
   render();
-  toast(`✓ Marked ${id} as Posted!`);
+  autoSyncQueue(`✓ Marked ${id} as Posted`, { includeLog: true });
 }
 
 function requeuePost(id) {
@@ -620,7 +679,7 @@ function requeuePost(id) {
   state.tab = 'review';
   markDirty();
   render();
-  toast(`↻ Created fresh draft ${copy.id} in Needs Validation!`);
+  autoSyncQueue(`↻ Created fresh draft ${copy.id} in Needs Validation`);
 }
 
 function copyPostText(id, btn) {
@@ -724,7 +783,7 @@ function saveEditModal() {
   closeModals();
   markDirty();
   render();
-  toast('Saved locally — click "Save & Sync to GitHub" when ready!');
+  autoSyncQueue(`Saved ${obj.id}`);
 }
 
 async function uploadMediaFileToGitHub(fileInput) {
@@ -866,7 +925,7 @@ function runImport() {
   state.tab = 'review';
   markDirty();
   render();
-  toast(`📥 Loaded ${added} new post(s) into Needs Validation!`);
+  autoSyncQueue(`📥 Loaded ${added} new post(s) into Needs Validation`);
 }
 
 // ---------------- Settings & Run Now Modals ---------------- //
@@ -911,7 +970,7 @@ function saveSettingsModal() {
   closeModals();
   markDirty();
   render();
-  toast('Settings updated — click "Save & Sync to GitHub" to commit schedule changes!');
+  autoSyncQueue('Settings updated', { includeConfig: true });
 }
 
 function openRunNowModal() {
