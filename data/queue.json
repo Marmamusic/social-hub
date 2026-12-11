@@ -1602,7 +1602,7 @@
       "project": "Être artiste, la seule identité qui n'a pas besoin d'un problème",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Facebook Author Page (Main Timeline)",
       "target_url": "https://www.facebook.com/",
@@ -1612,8 +1612,8 @@
       "media": "media/composer_piano.jpg",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\Multimedia\\Composer - music\\IMG_20170122_160709.jpg",
       "notes": "Batch 2 (from X_full Sep 8 Note-Tweet).",
-      "posted_at": "",
-      "live_url": ""
+      "posted_at": "2026-12-11T03:13:58.709297+00:00",
+      "live_url": "https://www.facebook.com/107278471920150_1197121219718356"
     },
     {
       "id": "B2-FB-02",
