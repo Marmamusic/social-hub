@@ -32,7 +32,7 @@
       "project": "Fleeting Thoughts — Transindividuation & Synchronicity",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Timeline",
       "target_url": "https://www.linkedin.com/in/martinschmalzried/",
@@ -41,8 +41,8 @@
       "link": "https://play.google.com/store/apps/details?id=com.marma.fleetingthoughts.free",
       "media": "media/fleeting_thoughts_feature.jpg",
       "notes": "Directly implements Martin's feedback on transindividuation, synchronicity, and meaning from relations.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-12-12T03:02:28.194609+00:00",
+      "live_url": "https://www.linkedin.com/feed/update/urn:li:share:7537351133615263744/",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\social media\\media\\fleeting_thoughts_feature.png"
     },
     {
@@ -882,7 +882,7 @@
       "project": "MarmaMusic — Adaptive Unity Music",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Feed (@martinschmalzrieds)",
       "target_url": "https://www.instagram.com/martinschmalzrieds/",
@@ -891,8 +891,8 @@
       "link": "https://assetstore.unity.com/publishers/9508",
       "media": "media/album_angels_demons.jpg",
       "notes": "Real personal story from Martin's website, zero marketing hype.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-12-12T03:02:26.744788+00:00",
+      "live_url": "https://www.instagram.com/p/18274954912307217/",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\Multimedia\\Composer - music\\Unity music\\album cover angels and demons.jpg"
     },
     {
