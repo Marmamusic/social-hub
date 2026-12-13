@@ -1624,7 +1624,7 @@
       "project": "Le contrôle absolu vs. la danse du vivant (La Terre accouche)",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Facebook Author Page (Main Timeline)",
       "target_url": "https://www.facebook.com/",
@@ -1634,8 +1634,8 @@
       "media": "media/la_terre_accouche_cover.jpg",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\Images\\la terre accouche_cover_final_RTP5-1.png",
       "notes": "Batch 2 (from X_full Nov 4 Note-Tweet).",
-      "posted_at": "",
-      "live_url": ""
+      "posted_at": "2026-12-13T01:20:02.596258+00:00",
+      "live_url": "https://www.facebook.com/107278471920150_1199487822815029"
     },
     {
       "id": "B2-FB-03",
