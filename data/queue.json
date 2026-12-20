@@ -140,7 +140,7 @@
       "project": "From Pokémon Go to Data Commons",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Main Timeline",
       "target_url": "https://www.linkedin.com/in/martinschmalzried/",
@@ -149,8 +149,8 @@
       "link": "https://www.martinschmalzried.com/lobbyist",
       "media": "",
       "notes": "Direct, punchy, zero bureaucratic fluff.",
-      "posted_at": "",
-      "live_url": ""
+      "posted_at": "2026-12-20T15:35:39.359870+00:00",
+      "live_url": "https://www.linkedin.com/feed/update/urn:li:share:7540439783714754560/"
     },
     {
       "id": "LI-008",
@@ -728,7 +728,7 @@
       "project": "Fleeting Thoughts — Synchronicity & Relations",
       "automation_mode": "API_AUTO",
       "approved": true,
-      "status": "PENDING",
+      "status": "POSTED",
       "scheduled_at": "",
       "target_location": "Reels (@martinschmalzrieds)",
       "target_url": "https://www.instagram.com/martinschmalzrieds/",
@@ -737,8 +737,8 @@
       "link": "https://play.google.com/store/apps/details?id=com.marma.fleetingthoughts.free",
       "media": "media/fleeting_thoughts_screen_1_question.jpg",
       "notes": "Focuses squarely on transindividuation, synchronicity, and meaning from relations.",
-      "posted_at": "",
-      "live_url": "",
+      "posted_at": "2026-12-20T15:35:38.627605+00:00",
+      "live_url": "https://www.instagram.com/p/18206671354383439/",
       "local_file": "C:\\Users\\RepairTest\\Documents\\Martin\\social media\\media\\fleeting_thoughts_screen_1_question.png"
     },
     {
